@@ -136,10 +136,12 @@ function atelier(){ if(!ATELIER) return; const a=document.getElementById('at');
   a.querySelector('#sv').onclick=async()=>{ if(window.showSaveFilePicker){try{const h=await showSaveFilePicker({suggestedName:'vitrine.js',types:[{description:'Script',accept:{'text/javascript':['.js']}}]});const w=await h.createWritable();await w.write(json());await w.close();}catch(e){}} else {navigator.clipboard&&navigator.clipboard.writeText(json()); alert('Ce navigateur ne sait pas enregistrer : configuration copiée.');}};}
 function all(){ if(!cfg.modeles[cur]||!cfg.modeles[cur].visible) cur=(vis()[0]||V.modeles[0]).id; tabs(); mod(); etoffes(); comp(); atelier();
   try{ if(ATELIER) localStorage.setItem('mf-vitrine-cfg',JSON.stringify(cfg)); }catch(e){}
-  try{ parent!==window && parent.postMessage({mfVitrineHauteur:document.documentElement.scrollHeight},'*'); }catch(e){} }
-window.addEventListener('message',e=>{ if(e.source===document.getElementById('comp').contentWindow) mfEcoute(e.data); if(e.data&&e.data.mfComposeurHauteur){ document.getElementById('comp').style.height=(e.data.mfComposeurHauteur+10)+'px'; try{parent!==window&&parent.postMessage({mfVitrineHauteur:document.documentElement.scrollHeight},'*')}catch(x){} } });
+  mfEnvoi(); }
+let mfDer=0;
+function mfEnvoi(){ const h=Math.ceil(document.body.getBoundingClientRect().height); if(Math.abs(h-mfDer)<=2) return; mfDer=h; try{ parent!==window && parent.postMessage({mfVitrineHauteur:h},'*'); }catch(e){} }
+window.addEventListener('message',e=>{ if(e.source===document.getElementById('comp').contentWindow) mfEcoute(e.data); if(e.data&&e.data.mfComposeurHauteur){ document.getElementById('comp').style.height=(e.data.mfComposeurHauteur+10)+'px'; mfEnvoi(); } });
 document.getElementById('lb').onclick=()=>document.getElementById('lb').style.display='none';
-window.addEventListener('resize',()=>{try{parent!==window&&parent.postMessage({mfVitrineHauteur:document.documentElement.scrollHeight},'*')}catch(e){}});
+window.addEventListener('resize',mfEnvoi); try{ new ResizeObserver(mfEnvoi).observe(document.body); }catch(e){}
 all();
 })();
 </script>
