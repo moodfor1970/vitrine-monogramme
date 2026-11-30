@@ -1,4 +1,4 @@
-# moodfor… — vitrine Monogramme (v12)
+# moodfor… — vitrine Monogramme (v13)
 
 Page client : un exemple de chaque sac (forme, dimensions), les étoffes vierges disponibles, puis le composeur de monogramme intégré. Affichée sur moodfor.fr dans un bloc de code Squarespace, servie par GitHub Pages.
 
@@ -24,6 +24,7 @@ Dépôt **public** : contenu client seulement. Ni métrage, ni prix d'achat, ni 
 
 ## Mises à jour
 
+- v13 (30/11/2026) : composeur = export Claude Design du 30/11/2026 (retour v8) : bouton « Sur un vrai sac » seulement si une photo existe pour le modèle et l'étoffe choisis (Ursula pétales noir, Nathalie crosses vert et sable, Dorothée labyrinthe bleu).
 - v12 (30/11/2026) : la hauteur envoyée au bloc Squarespace (`mfVitrineHauteur`) est celle du contenu, plus celle de la fenêtre : la v11 faisait grandir la page sans fin une fois intégrée.
 
 - Arbitrage des images, étoffes, modèles : dans le fichier atelier local, puis « Enregistrer » et « décisions vitrine déposées » à Claude, projet Conso. Il renvoie un nouveau dossier à copier ici, puis *Commit* et *Push*.
