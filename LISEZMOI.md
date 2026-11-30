@@ -1,4 +1,4 @@
-# moodfor… — vitrine Monogramme (v16)
+# moodfor… — vitrine Monogramme (v17)
 
 Page client : un exemple de chaque sac (forme, dimensions), les étoffes vierges disponibles, puis le composeur de monogramme intégré. Affichée sur moodfor.fr dans un bloc de code Squarespace, servie par GitHub Pages.
 
@@ -24,6 +24,7 @@ Dépôt **public** : contenu client seulement. Ni métrage, ni prix d'achat, ni 
 
 ## Mises à jour
 
+- v17 (30/11/2026) : composeur = export Claude Design du 30/11/2026 (retour v11) : noms d'étoffes alignés sur la vitrine (19 sur 19 identiques).
 - v16 (30/11/2026) : noms d'étoffes de la vitrine alignés sur le choix de Dee (13:02) : « velours uni, vert sauge », « tweed bouclette, crème et rose ». Les 9 autres noms de la vitrine sont gardés ; le composeur s'y aligne au prochain export.
 - v15 (30/11/2026) : composeur = export Claude Design du 30/11/2026 (retour v10) : photo du tissu géométrique ocre embarquée à la place de l'aplat brun.
 - v14 (30/11/2026) : composeur = export Claude Design du 30/11/2026 (retour v9) : plus aucune image chargée depuis un site tiers (seul React vient d'unpkg.com) ; Julie en tissage à volutes rouge, orange et crème (`volutes-rouge-orange-creme`) ; photos du Dorothée labyrinthe bleu allégées.
