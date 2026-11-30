@@ -1,4 +1,4 @@
-# moodfor… — vitrine Monogramme (v17)
+# moodfor… — vitrine Monogramme (v18)
 
 Page client : un exemple de chaque sac (forme, dimensions), les étoffes vierges disponibles, puis le composeur de monogramme intégré. Affichée sur moodfor.fr dans un bloc de code Squarespace, servie par GitHub Pages.
 
@@ -24,6 +24,7 @@ Dépôt **public** : contenu client seulement. Ni métrage, ni prix d'achat, ni 
 
 ## Mises à jour
 
+- v18 (30/11/2026) : composeur = export Claude Design du 30/11/2026 (retour v12) : prix du sac (prix du site moins 25 €, sauf Ursula), broderie estimée, acompte de 50 %, coordonnées et case CGV, palette sous la simulation du sac, plus de « Arrhes », « BAT » ni « Prix à fixer ». Vitrine v17 : Dorothée, Julie, Alexandra et Carla ajoutés (photos du site choisies par Dee le 30/11/2026 à 17:06, livre de marque flouté sur les deux photos de Julie) ; `?modele=` ouvre ces 4 modèles. Bloc Squarespace aligné sur le bloc en ligne (transmet `modele` et `etoffe`).
 - v17 (30/11/2026) : composeur = export Claude Design du 30/11/2026 (retour v11) : noms d'étoffes alignés sur la vitrine (19 sur 19 identiques).
 - v16 (30/11/2026) : noms d'étoffes de la vitrine alignés sur le choix de Dee (13:02) : « velours uni, vert sauge », « tweed bouclette, crème et rose ». Les 9 autres noms de la vitrine sont gardés ; le composeur s'y aligne au prochain export.
 - v15 (30/11/2026) : composeur = export Claude Design du 30/11/2026 (retour v10) : photo du tissu géométrique ocre embarquée à la place de l'aplat brun.
@@ -33,4 +34,4 @@ Dépôt **public** : contenu client seulement. Ni métrage, ni prix d'achat, ni 
 
 - Arbitrage des images, étoffes, modèles : dans le fichier atelier local, puis « Enregistrer » et « décisions vitrine déposées » à Claude, projet Conso. Il renvoie un nouveau dossier à copier ici, puis *Commit* et *Push*.
 - Composeur : remplacer `composeur/index.html` par l'export Claude Design, puis *Commit* et *Push*.
-- Lien direct vers un modèle : `?modele=emma`, `?modele=ursula` ou `?modele=nathalie`.
+- Lien direct vers un modèle : `?modele=dorothee`, `julie`, `alexandra`, `carla`, `emma`, `ursula` ou `nathalie` ; sans paramètre, Emma.

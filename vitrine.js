@@ -1,8 +1,53 @@
 window.VITRINE={
- "version": "v16",
+ "version": "v17",
  "date": "30/11/2026",
  "atelier": false,
  "modeles": [
+  {
+   "id": "dorothee",
+   "nom": "Dorothée",
+   "accroche": "Dorothée, le maxi cabas.",
+   "dims": "L 66 × H 38 × P 28 cm",
+   "details": [],
+   "exemple": "Exemple : velours à motif labyrinthe des années 70, bleu.",
+   "photos": [
+    "img/modeles/dorothee_01.jpg"
+   ]
+  },
+  {
+   "id": "julie",
+   "nom": "Julie",
+   "accroche": "Julie, le tote revisité.",
+   "dims": "L 63 × H 45 × P 22 cm",
+   "details": [],
+   "exemple": "Exemple : jacquard à feuilles, or.",
+   "photos": [
+    "img/modeles/julie_01.jpg",
+    "img/modeles/julie_02.jpg"
+   ]
+  },
+  {
+   "id": "alexandra",
+   "nom": "Alexandra",
+   "accroche": "Alexandra, la ligne de Dorothée en plus petit.",
+   "dims": "L 52 × H 39 × P 18 cm",
+   "details": [],
+   "exemple": "Exemple : velours chenille, caramel.",
+   "photos": [
+    "img/modeles/alexandra_01.jpg"
+   ]
+  },
+  {
+   "id": "carla",
+   "nom": "Carla",
+   "accroche": "Carla, le cabas tout en longueur.",
+   "dims": "L 65 × H 35 × P 10 cm",
+   "details": [],
+   "exemple": "Exemple : velours chenille, noir.",
+   "photos": [
+    "img/modeles/carla_01.jpg"
+   ]
+  },
   {
    "id": "emma",
    "nom": "Emma",
@@ -190,6 +235,22 @@ window.VITRINE={
  "config": {
   "en_avant": "emma",
   "modeles": {
+   "dorothee": {
+    "visible": true,
+    "exclus": []
+   },
+   "julie": {
+    "visible": true,
+    "exclus": []
+   },
+   "alexandra": {
+    "visible": true,
+    "exclus": []
+   },
+   "carla": {
+    "visible": true,
+    "exclus": []
+   },
    "emma": {
     "visible": true,
     "exclus": [
