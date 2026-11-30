@@ -1,6 +1,6 @@
 window.VITRINE={
- "version": "v10",
- "date": "29/11/2026",
+ "version": "v16",
+ "date": "30/11/2026",
  "atelier": false,
  "modeles": [
   {
@@ -171,14 +171,14 @@ window.VITRINE={
   },
   {
    "id": "velours-vert",
-   "nom": "velours uni, vert",
+   "nom": "velours uni, vert sauge",
    "photos": [
     "img/etoffes/velours-vert_01.jpg"
    ]
   },
   {
    "id": "tweed-bouclette",
-   "nom": "tweed bouclette",
+   "nom": "tweed bouclette, crème et rose",
    "photos": [
     "img/etoffes/tweed-bouclette_01.jpg"
    ]
