@@ -1,4 +1,4 @@
-# moodfor… — vitrine Monogramme (v18.1)
+# moodfor… — vitrine Monogramme (v19)
 
 Page client : un exemple de chaque sac (forme, dimensions), les étoffes vierges disponibles, puis le composeur de monogramme intégré. Affichée sur moodfor.fr dans un bloc de code Squarespace, servie par GitHub Pages.
 
@@ -24,6 +24,7 @@ Dépôt **public** : contenu client seulement. Ni métrage, ni prix d'achat, ni 
 
 ## Mises à jour
 
+- v19 (30/11/2026) : composeur = export Claude Design v13.1 (retours v13 et v13.1) : compositions en tableaux (3 colonnes × 2 lignes par style), encadré « Votre sélection » sous la palette, espaces réduits (6 322 → 3 310 px de haut à 1 078 px de large), palette mobile en deux temps (16 familles, puis 10 teintes). Vitrine inchangée.
 - v18.1 (30/11/2026) : Julie : une seule photo, `julie_02.jpg` (Dee, 17:23 : « prends le J8 pas le J9 ») ; exemple « étoffe à motif graphique, crème, ocre et brun ». `julie_01.jpg` n'est plus appelée (fichier laissé dans le dépôt).
 - v18 (30/11/2026) : composeur = export Claude Design du 30/11/2026 (retour v12) : prix du sac (prix du site moins 25 €, sauf Ursula), broderie estimée, acompte de 50 %, coordonnées et case CGV, palette sous la simulation du sac, plus de « Arrhes », « BAT » ni « Prix à fixer ». Vitrine v17 : Dorothée, Julie, Alexandra et Carla ajoutés (photos du site choisies par Dee le 30/11/2026 à 17:06, livre de marque flouté sur les deux photos de Julie) ; `?modele=` ouvre ces 4 modèles. Bloc Squarespace aligné sur le bloc en ligne (transmet `modele` et `etoffe`).
 - v17 (30/11/2026) : composeur = export Claude Design du 30/11/2026 (retour v11) : noms d'étoffes alignés sur la vitrine (19 sur 19 identiques).
