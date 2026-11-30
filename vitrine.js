@@ -1,5 +1,5 @@
 window.VITRINE={
- "version": "v17",
+ "version": "v17.1",
  "date": "30/11/2026",
  "atelier": false,
  "modeles": [
@@ -20,9 +20,8 @@ window.VITRINE={
    "accroche": "Julie, le tote revisité.",
    "dims": "L 63 × H 45 × P 22 cm",
    "details": [],
-   "exemple": "Exemple : jacquard à feuilles, or.",
+   "exemple": "Exemple : étoffe à motif graphique, crème, ocre et brun.",
    "photos": [
-    "img/modeles/julie_01.jpg",
     "img/modeles/julie_02.jpg"
    ]
   },
