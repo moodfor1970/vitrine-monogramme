@@ -87,6 +87,7 @@ let cur=(Q.get('modele')&&MO[Q.get('modele')]&&cfg.modeles[Q.get('modele')]?.vis
 if(ATELIER) document.body.classList.add('atelier');
 const vis=()=>V.modeles.filter(m=>cfg.modeles[m.id]&&cfg.modeles[m.id].visible);
 const etOk=(mid,eid)=>cfg.etoffes[eid]&&cfg.etoffes[eid].client&&!(cfg.modeles[mid].exclus||[]).includes(eid);
+{ /* v21 (04/12/2026) : ?etoffe= de l'adresse présélectionne l'étoffe, si elle est proposée pour ce modèle */ const e0=Q.get('etoffe'); if(e0&&ET[e0]&&etOk(cur,e0)) et=e0; }
 function tabs(){const t=document.getElementById('tabs');
   const L=vis().sort((a,b)=>(a.id===cfg.en_avant?-1:0)-(b.id===cfg.en_avant?-1:0));
   t.innerHTML=L.map(m=>'<button class="tab" aria-pressed="'+(m.id===cur)+'" data-m="'+m.id+'">'+m.nom+'</button>').join('');
@@ -104,7 +105,7 @@ function etoffes(){const g=document.getElementById('etoffes');
 function ctaMaj(){ const body='Bonjour,\n\nJe souhaite un sac '+MO[cur].nom+(et?' en '+ET[et].nom:'')+', brodé de mon monogramme.\n'+etatTxt()+'\nMerci.';
   document.getElementById('cta').href='mailto:contact@moodfor.fr?subject='+encodeURIComponent('Monogramme sur mesure — '+MO[cur].nom)+'&body='+encodeURIComponent(body);}
 var MFPRET=false, MFETAT=null; /* composeur v4 : prêt à recevoir mfModele/mfEtoffe ; dernier état publié par le client */
-function etatQP(){ const o=MFETAT||{}; return ['initiales','police','casse','compo','dispo','fils'].filter(k=>o[k]).map(k=>'&'+k+'='+encodeURIComponent(o[k])).join(''); }
+function etatQP(){ /* v21 (04/12/2026) : sans état reçu du composeur, reprend celui de l'adresse (lien « Pour retrouver ce monogramme » du récapitulatif) */ const o=MFETAT||Object.fromEntries(['initiales','police','casse','compo','dispo','fils'].map(k=>[k,Q.get(k)]).filter(x=>x[1])); return ['initiales','police','casse','compo','dispo','fils'].filter(k=>o[k]).map(k=>'&'+k+'='+encodeURIComponent(o[k])).join(''); }
 function mfEcoute(d){ if(!d) return; if(d.mfComposeurPret) MFPRET=true; if(d.mfComposeurEtat){ MFETAT=d.mfComposeurEtat; ctaMaj(); } }
 function etatTxt(){ const o=MFETAT||{}, P={BRA:'Pam',OMB:'70’s',BOD:'Intemporel'} /* noms de style face client (Dee, 29/11/2026) ; codes inchangés */, C={'9a':'Classique','10b':'Sur une barre','sb':'Sans bande'};
   return '\nInitiales : '+(o.initiales||'')+(o.police?'\nStyle : '+(P[String(o.police).toUpperCase()]||o.police)+(o.casse?(o.casse==='maj'?', majuscules':', minuscules'):''):'')+(o.compo?'\nComposition : '+(C[String(o.compo).toLowerCase()]||o.compo):'')+(o.dispo?'\nDisposition des lettres : '+(o.dispo==='centre'?'centrale agrandie':'en ligne'):'')+'\nFils : '+(o.fils||'par défaut')+'\n'; }

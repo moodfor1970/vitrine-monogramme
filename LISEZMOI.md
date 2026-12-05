@@ -1,4 +1,4 @@
-# moodfor… — vitrine Monogramme (v20)
+# moodfor… — vitrine Monogramme (v21)
 
 Page client : un exemple de chaque sac (forme, dimensions), les étoffes vierges disponibles, puis le composeur de monogramme intégré. Affichée sur moodfor.fr dans un bloc de code Squarespace, servie par GitHub Pages.
 
@@ -24,6 +24,7 @@ Dépôt **public** : contenu client seulement. Ni métrage, ni prix d'achat, ni 
 
 ## Mises à jour
 
+- v21 (04/12/2026) : composeur = export Claude Design v15 (récapitulatif PDF : lettres et barres en aplat à la couleur exacte du fil, marge de page nulle à l'impression, « moodfor… », lien public www.moodfor.fr/initiales avec tout l'état, prix en euros ronds, page 2 seulement si des coordonnées sont saisies, mentions d'atelier retirées, taille sans code P/M, points de broderie calculés sur les contours des polices). Vitrine : au premier chargement, `initiales`, `police`, `casse`, `compo`, `dispo` et `fils` de l'adresse sont relayés au composeur. Bloc Squarespace : il transmet ces six réglages en plus de `modele` et `etoffe`.
 - v20 (01/12/2026) : composeur = export Claude Design v14.1 (retours v14 et v14.1) : six dos de sacs en vente ajoutés à « Sur un vrai sac » (Dorothée labyrinthe crème et olive, Emma pétales caramel, Julie pétales crème, Carla pétales noir et crème), initiales seules ; sur un vrai sac, la taille du monogramme suit la largeur du sac photographié (L < 60 cm : P, 119 mm ; sinon M, 170 mm), la broderie estimée et le prix suivent toujours le modèle. Vitrine inchangée.
 - v19 (30/11/2026) : composeur = export Claude Design v13.1 (retours v13 et v13.1) : compositions en tableaux (3 colonnes × 2 lignes par style), encadré « Votre sélection » sous la palette, espaces réduits (6 322 → 3 310 px de haut à 1 078 px de large), palette mobile en deux temps (16 familles, puis 10 teintes). Vitrine inchangée.
 - v18.1 (30/11/2026) : Julie : une seule photo, `julie_02.jpg` (Dee, 17:23 : « prends le J8 pas le J9 ») ; exemple « étoffe à motif graphique, crème, ocre et brun ». `julie_01.jpg` n'est plus appelée (fichier laissé dans le dépôt).

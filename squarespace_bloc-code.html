@@ -4,6 +4,7 @@
 <iframe id="mf-vitrine" src="https://moodfor1970.github.io/vitrine-monogramme/" title="Monogramme sur mesure" style="width:100%;border:0;min-height:1400px" loading="lazy"></iframe>
 <script>
 // 30/11/2026 16:11 (Dee) : /initiales?modele=ursula (ou etoffe=…) ouvre la vitrine sur ce modèle
-(function(){ var f=document.getElementById('mf-vitrine'), q=new URLSearchParams(location.search), p=new URLSearchParams(); ['modele','etoffe'].forEach(function(k){ var x=q.get(k); if(x) p.set(k,x); }); if(p.toString()) f.src=f.src.split('?')[0]+'?'+p.toString(); })();
+// 04/12/2026 (v21) : transmet aussi initiales, police, casse, compo, dispo et fils (lien du récapitulatif PDF)
+(function(){ var f=document.getElementById('mf-vitrine'), q=new URLSearchParams(location.search), p=new URLSearchParams(); ['modele','etoffe','initiales','police','casse','compo','dispo','fils'].forEach(function(k){ var x=q.get(k); if(x) p.set(k,x); }); if(p.toString()) f.src=f.src.split('?')[0]+'?'+p.toString(); })();
 window.addEventListener('message',function(e){ if(e.data && e.data.mfVitrineHauteur){ document.getElementById('mf-vitrine').style.height=(e.data.mfVitrineHauteur+20)+'px'; } });
 </script>
