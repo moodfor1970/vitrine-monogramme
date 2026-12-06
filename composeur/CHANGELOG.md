@@ -136,3 +136,154 @@ Nouveau fichier `data/glyphes-points.js` (60 Ko) : contours a–z, A–Z des tro
 - En cas d'échec : message de secours ; un second clic ouvre la messagerie vers commande@moodfor.fr.
 - Lien mailto de secours : contact@ → commande@.
 - Extrait : envoyer_demandes-initiales_v01.html (3211 o, md5 3614b09942e53f76172ddb04ebc5cd95), inséré avant </body>.
+
+# Composeur des initiales · v16 · pré-commande relue puis envoyée, PDF joint
+
+*06/12/2026. Source : `Composeur Vitrine.dc.html`, nouveau `data/pdf-recap.js` (fabrique du PDF). Export : `Composeur Vitrine export.dc.html` → `composeur/index.html` (6 546 454 octets, soit 26 972 de plus que la v15 ; hôtes appelés : www.moodfor.fr pour les liens, script.google.com pour l'envoi). L'export remplace `composeur/index.html` en entier : l'extrait v22 n'y est plus.*
+
+## Ce que je n'ai pas pu vérifier
+
+1. **Safari sur Mac et sur iPhone : non testé.** Tout a été vérifié dans le Chrome de Claude Design. La fabrique n'utilise que des fonctions présentes dans Safari 14.1 et suivants (canvas 2D, Path2D, toBlob en JPEG, Blob.arrayBuffer, FileReader). **À faire par Dee** : les trois cas du § Contrôles sur iPhone.
+2. **Le script Google v05 : jamais appelé.** Les deux temps ont été simulés en remplaçant `fetch` dans la page. Les charges relevées sont plus bas. À confirmer au premier envoi réel : la forme des réponses (`ok`, `ref`, `numero`, `jeton`, `texte` au temps 1 ; `ok`, `pdf` au temps 2). Le composeur lit le n° dans `ref` (motif CMD-nnn), à défaut dans `numero`.
+3. **Le PDF dans un lecteur (Aperçu, Acrobat, Gmail) : non ouvert.** Contrôlé à la place : structure relue octet par octet (en-tête %PDF-1.4, 10 objets, table xref juste), format, nombre de pages, annotation de lien et son adresse. Pages relues en image.
+4. **Téléchargement dans l'iframe de www.moodfor.fr/initiales et sur iPhone : non vérifiable ici.** Il passe par un lien `download` sur un Blob. Si l'iframe est en « sandbox » sans `allow-downloads`, le bouton ne fait rien.
+5. **Le message rouge de la v22 : je n'ai pas son texte.** J'ai écrit : « Votre pré-commande n'a pas pu partir. Cliquez de nouveau : votre messagerie s'ouvrira avec le même texte, adressé à commande@moodfor.fr. » (f-edito)
+
+## Ce qui change
+
+1. **Parcours.** « Envoyer ma demande » (lien mailto) devient le bouton « Relire ma pré-commande », avec les mêmes conditions d'activation. Il ouvre l'écran « Relire ma pré-commande » : texte exact du mail en police fixe (« Référence : attribuée à l'envoi »), aperçu des pages du PDF, boutons « Modifier » et « Confirmer l'envoi ». L'aperçu, ce sont les images mêmes du fichier joint. « Confirmer l'envoi » reste inactif pendant la préparation de l'aperçu (3 à 7 s ici), puis pendant l'envoi.
+   - **Au-delà de la demande** : une phrase sous le titre de l'écran (« Voici l'e-mail et le récapitulatif PDF qui partiront à l'atelier, avec une copie pour vous. Pour changer quoi que ce soit, cliquez sur « Modifier » : votre composition et vos coordonnées sont conservées. ») ; après un échec du temps 1, le bouton s'appelle « Envoyer par ma messagerie ». Les deux sont f-edito.
+2. **PDF fabriqué par le composeur**, sans boîte d'impression : `data/pdf-recap.js`, 24 Ko, aucune bibliothèque ni CDN.
+   - Les pages du récapitulatif sont rendues hors de l'écran, puis redessinées sur un canvas à 2,5 fois (1 984 × 2 806 px, environ 240 dpi) : textes, fonds, photos d'étoffe, cotes, monogramme. Chaque page est un JPEG (qualité 0,9) dans un PDF 1.4 au format A4 (595,28 × 841,89 pt, soit 210 × 297 mm).
+   - Les lettres du monogramme sont tracées depuis les contours de `data/glyphes-points.js` : le rendu ne dépend pas du chargement des polices, ce qui le rend identique d'un navigateur à l'autre. Les couleurs des fils restent des aplats à l'hex exact (acquis v15).
+   - Le lien « Pour retrouver ce monogramme sur moodfor.fr » porte une annotation de lien cliquable. Le texte n'est pas sélectionnable (rendu en image).
+   - « Télécharger mon récapitulatif (PDF) » utilise la même fabrique, avant et après l'envoi. Après l'envoi, il donne le fichier joint au mail, à l'octet près.
+   - Nom : `Pre-commande_CMD-004_DC_Ursula_20261206-0818.pdf` ; avant l'envoi : `Recapitulatif-provisoire_DC_Ursula_AAAAMMJJ-HHMM.pdf`.
+   - La page HTML garde 296 mm de haut : le PDF a 1 mm blanc de plus en bas.
+   - La planche « Simulation » garde `window.print()`.
+3. **Envoi en deux temps** vers l'URL inchangée, `POST`, `Content-Type: text/plain;charset=utf-8`, délais 20 s et 60 s. La clé est tirée à chaque clic (`crypto.randomUUID`). Entre les deux temps, la référence est écrite dans le récapitulatif, puis le PDF est fabriqué. Au-delà de 10 Mo, le PDF n'est pas envoyé.
+4. **Tarif estimé (D3, D6).** « Règlement » devient « Tarif estimé » à l'écran, en page 2, dans le mail et dans le panneau.
+   - Nouvelle ligne « Livraison estimée » : « 8 € (point relais) », « 9,60 € (à domicile) », ou « 8 € en point relais, 9,60 € à domicile » sans choix.
+   - Total estimé = sac + broderie arrondie + livraison. Acompte à la confirmation = acompte v15 + livraison. Sans choix de livraison : « environ 121 €, plus la livraison » et « 61 €, plus la livraison ».
+   - Le libellé « À la commande : acompte de 50 % » devient « Acompte à la confirmation » partout, comme dans le mail.
+   - Réglages : `livraisonPointRelais` 8 et `livraisonDomicile` 9,60, dans la section « Tarif estimé » avec `fraisRefusPrixDefinitif`.
+5. **Prochaines étapes (D4)** : à l'écran sous le tarif (à la place du paragraphe « À réception de votre commande… » ; le lien vers les CGV reste), en page 2 et dans le mail.
+6. **« À domicile, avec suivi »** remplace « Colissimo suivi, à domicile » dans le formulaire, le mail et le PDF.
+7. **Page 2** : « Votre pré-commande », « Tarif estimé », « Prochaines étapes » (10,5 pt), « Référence : … ». Tout tient sur la page sans resserrer.
+8. **Pieds de page** : « moodfor… · brodé à Cassis · commande@moodfor.fr » à gauche ; à droite, la référence, ou « Récapitulatif provisoire, non envoyé ». **Au-delà du § 6** : le pied de la page 1 suit la page 2.
+9. **Mail (D5)** : plus d'objet ni de référence `moodfor-commande-…` côté composeur ; « Demande du … » retiré ; « Rouvrir » devient « Revoir ce monogramme » ; la ligne « Dessin » part dans `noteAtelier`.
+10. Mention sous les boutons : « Après l'envoi de votre pré-commande, l'atelier vous adresse le lien de paiement de l'acompte et de la livraison. »
+
+## Contrôles
+
+### 1. Trois cas (Chrome, données de test)
+
+**(a)** DC, Ursula, velours labyrinthe bleu, 70's, majuscules, sur une barre, fils 1765 et 1726, point relais, coordonnées remplies.
+- PDF : 210 × 297 mm, 2 pages, lien cliquable : oui (1 annotation), 938 885 octets avant l'envoi, 954 752 octets avec la référence.
+- Montants : 75 € · environ 46 € · 8 € (point relais) · environ 129 € · 69 € (61 € + 8 €). Points : 15 394 (dessin DST-MOO-0016-119).
+- Texte du mail (temps 1) :
+
+```
+Bonjour,
+
+CLIENT
+Nom : Dorothée Cassis
+E-mail : dee@example.fr
+Téléphone : 06 12 34 56 78
+Livraison : En point relais
+Adresse : 3 rue du Port, 13260 Cassis, France
+Facturation : identique à la livraison
+Date souhaitée : 29/12/2026 (indicative)
+Remarques : aucune
+
+PIÈCE
+Modèle : Ursula, 31 x 17 x 18 cm
+Étoffe : Velours à motif labyrinthe des années 70, bleu
+Initiales : DC, majuscules
+Style : 70’s
+Composition : sur une barre, deux lettres
+Taille : P, 119,2 x 99,4 mm
+Fils : lettres 1765 orange franc, barre 1726 beige fauve
+Points : 15 394 points de broderie
+Revoir ce monogramme : https://www.moodfor.fr/initiales?modele=ursula&etoffe=labyrinthe-bleu&initiales=dc&police=OMB&casse=maj&compo=10b&fils=L1765-B1726
+
+TARIF ESTIMÉ
+Prix du sac : 75 €
+Broderie estimée : environ 46 €
+Livraison estimée : 8 € (point relais)
+Total estimé : environ 129 €
+Acompte à la confirmation : 69 € (50 % du sac et de la broderie, 61 €, plus la livraison, 8 €)
+
+PROCHAINES ÉTAPES
+1. Votre pré-commande est enregistrée sous la référence ci-dessous. Vous en recevez la copie par e-mail, avec votre récapitulatif PDF.
+2. L’atelier vérifie l’étoffe et vous envoie le lien de paiement de l’acompte et de la livraison. En point relais, vous choisissez votre point à ce moment-là.
+3. Sous 48 heures, hors week-end, après l’acompte, nous vous envoyons le dessin de vos initiales et le prix exact de la broderie.
+4. Prix accepté : vous réglez le solde, et votre sac est coupé, cousu et brodé à l’atelier, à Cassis. Prix refusé : votre acompte vous est remboursé, déduction faite de 15 € de frais (numérisation du dessin et frais de paiement en ligne), ainsi que la livraison.
+5. Expédition : nous vous prévenons au départ du colis, avec son suivi.
+
+CGV acceptées le 06/12/2026
+Référence : «REFERENCE»
+```
+
+**(b)** MW, Emma, velours chenille à pétales caramel, Pam, majuscules, classique à trois bandes, fils par défaut, à domicile, coordonnées remplies.
+- PDF : 210 × 297 mm, 2 pages, lien cliquable : oui, 900 260 octets (avant l'envoi).
+- Montants : 175 € · environ 91 € · 9,60 € (à domicile) · environ 275,60 € · 142,60 € (133 € + 9,60 €). Points : environ 36 300.
+- Texte du mail, blocs qui changent par rapport à (a) :
+
+```
+Livraison : À domicile, avec suivi
+Adresse : 12 avenue des Pins, 69003 Lyon, France
+Date souhaitée : non précisée
+
+PIÈCE
+Modèle : Emma, 36 x 47 x 24 cm
+Étoffe : Velours chenille à pétales, caramel
+Initiales : MW, majuscules
+Style : Pam
+Composition : classique à trois bandes, deux lettres
+Taille : M, 170 x 150 mm
+Fils : lettres 1695 turquoise, barre (bandes extérieures) 1842 bleu sport, barre 2 (bande centrale) 1966 indigo foncé
+Points : environ 36 300 points de broderie
+Revoir ce monogramme : https://www.moodfor.fr/initiales?modele=emma&etoffe=velours-petales-caramel&initiales=mw&police=BRA&casse=maj&compo=9a&fils=L1695-B1842-C1966
+
+TARIF ESTIMÉ
+Prix du sac : 175 €
+Broderie estimée : environ 91 €
+Livraison estimée : 9,60 € (à domicile)
+Total estimé : environ 275,60 €
+Acompte à la confirmation : 142,60 € (50 % du sac et de la broderie, 133 €, plus la livraison, 9,60 €)
+```
+
+**(c)** amb, Dorothée, velours labyrinthe olive, Intemporel, minuscules, sans bande, initiale centrale agrandie, aucune coordonnée, téléchargement seul.
+- PDF : 210 × 297 mm, 1 page, lien cliquable : oui, 409 144 octets, fabriqué en 3,2 s. Nom : `Recapitulatif-provisoire_amb_Dorothee_20261206-0933.pdf`. Pas de mail.
+
+### 2. Charges et échecs (fetch simulé)
+
+- Temps 1, cas (a) : clés `etape, version, cle, initiales, modele, texte, noteAtelier, page` ; 2 324 caractères ; `version` 5, `initiales` « DC », `modele` « Ursula », `noteAtelier` « Dessin : numérisé, DST-MOO-0016-119 », texte terminé par « Référence : «REFERENCE» ».
+- Temps 2 : clés `etape, jeton, pdf` ; 1 273 048 caractères, dont 1 273 004 de PDF en base64.
+- Succès : « Votre pré-commande **CMD-004** est bien arrivée à l'atelier. Vous en recevez la copie par e-mail, avec votre récapitulatif PDF. Pensez à regarder vos courriers indésirables. » Le mail affiché à l'écran devient le `texte` renvoyé, l'aperçu passe aux pages avec la référence.
+- Échec du temps 1 : message en rouge, un seul appel. Second clic : `mailto:commande@moodfor.fr` (cible `_top`), objet « Pré-commande DC · Ursula · 06/12/2026 09:31 (numéro à attribuer) », texte terminé par « Référence : à attribuer par l'atelier ».
+- PDF non fabriqué : appels « enregistrer, envoyer » sans `pdf` ; « … Vous en recevez la copie par e-mail. Téléchargez votre récapitulatif ci-dessous. »
+- Temps 2 refusé avec PDF : appels « enregistrer, envoyer + pdf, envoyer » ; le nouvel essai sans PDF réussit : même message que ci-dessus.
+- Temps 2 en échec deux fois : « Votre pré-commande CMD-004 est enregistrée à l'atelier. L'e-mail de copie n'a pas pu partir : téléchargez votre récapitulatif ci-dessous. »
+- Dans les trois derniers cas, « Télécharger mon récapitulatif (PDF) » est proposé.
+
+### 3. « Modifier »
+
+Après « Modifier », le composeur réapparaît avec nom, e-mail, téléphone, adresse, mode de livraison et case CGV inchangés.
+
+### 4. Export
+
+- `data-mf-envoi` : 0. `contact@moodfor.fr` : 0 (y compris `mailto:`). « Envoyer ma demande », « Règlement », « RÈGLEMENT », « moodfor-commande », « Rouvrir », « Colissimo » : 0.
+- `window.print()` : 1, celui de la planche « Simulation ».
+
+## Flags
+
+- **f-verif** : compteur CMD du script v05 à initialiser au prochain n° libre avant la mise en ligne.
+- **f-edito** : phrase d'introduction de l'écran de relecture, message d'échec du temps 1, libellé « Envoyer par ma messagerie », en plus de ceux du brief.
+- **f-info** : chaque ouverture de l'écran de relecture fabrique un aperçu (3 à 7 s dans Chrome sur ordinateur) ; sur un iPhone ancien, ce sera plus long.
+
+## v23 — 06/12/2026 (Site & App, à la demande de Dee)
+- Export Claude Design v16 posé tel quel : composeur/index.html, 6547096 o, md5 2922c8e65c961a9af754607fce97ca28 (le compte rendu ci-dessus annonçait 6 546 454 o : export refait à 20:05, écart de 642 o non expliqué, fonctions annoncées toutes présentes).
+- Script Google en service : recevoir_commandes-initiales v05.2 (version 3 du déploiement, 06/12/2026 22:03, même URL), compteur PROCHAIN_CMD = 6.
+- L’extrait v22 (data-mf-envoi) disparaît avec l’export complet.
