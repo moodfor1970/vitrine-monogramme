@@ -130,3 +130,9 @@ Relevés dans la page, état d'impression du récapitulatif, `composeur/index.ht
 +}
 ```
 Nouveau fichier `data/glyphes-points.js` (60 Ko) : contours a–z, A–Z des trois styles.
+
+## v22 — 05/12/2026 (Site & App, à la demande de Dee)
+- « Envoyer ma demande » envoie la demande au script Google « recevoir_commandes-initiales » (ligne dans le classeur « moodfor — Commandes Initiales » + mail à commande@moodfor.fr) ; message de confirmation sous le bouton.
+- En cas d'échec : message de secours ; un second clic ouvre la messagerie vers commande@moodfor.fr.
+- Lien mailto de secours : contact@ → commande@.
+- Extrait : envoyer_demandes-initiales_v01.html (3211 o, md5 3614b09942e53f76172ddb04ebc5cd95), inséré avant </body>.
