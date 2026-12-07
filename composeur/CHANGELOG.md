@@ -287,3 +287,10 @@ Après « Modifier », le composeur réapparaît avec nom, e-mail, téléphone, 
 - Export Claude Design v16 posé tel quel : composeur/index.html, 6547096 o, md5 2922c8e65c961a9af754607fce97ca28 (le compte rendu ci-dessus annonçait 6 546 454 o : export refait à 20:05, écart de 642 o non expliqué, fonctions annoncées toutes présentes).
 - Script Google en service : recevoir_commandes-initiales v05.2 (version 3 du déploiement, 06/12/2026 22:03, même URL), compteur PROCHAIN_CMD = 6.
 - L’extrait v22 (data-mf-envoi) disparaît avec l’export complet.
+
+## v24 — 07/12/2026 (Site & App, à la demande de Dee)
+- Export Claude Design v17 posé tel quel : composeur/index.html, 6547490 o, md5 969ebb62ca8c5714670a4874d2d575a8 (remplace v16, 6547096 o, md5 2922c8e65c961a9af754607fce97ca28). Demande : Site-App/outputs/2026-12-06_livrable_demande-claude-design-composeur-v17.md.
+- Écart relu contre la v16 (identifiants de ressources mis à part, bibliothèque React identique au md5 décompressé) : 6 changements, tous demandés : lien du PDF « Rouvrir mon monogramme » ; lecture style/police (styleDe, STYLE_URL) ; état publié avec « style » au lieu de « police » ; adresse de partage avec style=pam|70s|intemporel ; nom du PDF en initiales majuscules.
+- Vitrine index.html : etatQP transmet « style » (et toujours « police ») au rechargement du composeur ; etatTxt nomme le style à partir de « style » ou de « police ». Sans ce changement, le style se perdait au changement d'étoffe.
+- squarespace_bloc-code.html : « style » ajouté à la liste des paramètres transmis par www.moodfor.fr/initiales. Copie du bloc ; le bloc en ligne sur Squarespace est à modifier de la même façon AVANT ce push.
+- Contrôles faits avant push : node --check sur les scripts de la vitrine et du bloc ; lecture style/police essayée sur 12 adresses (pam, 70s, 70’s, intemporel, BRA, police=BRA, police=omb…) : toutes conformes.
