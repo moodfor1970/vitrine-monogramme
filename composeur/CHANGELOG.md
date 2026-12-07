@@ -294,3 +294,8 @@ Après « Modifier », le composeur réapparaît avec nom, e-mail, téléphone, 
 - Vitrine index.html : etatQP transmet « style » (et toujours « police ») au rechargement du composeur ; etatTxt nomme le style à partir de « style » ou de « police ». Sans ce changement, le style se perdait au changement d'étoffe.
 - squarespace_bloc-code.html : « style » ajouté à la liste des paramètres transmis par www.moodfor.fr/initiales. Copie du bloc ; le bloc en ligne sur Squarespace est à modifier de la même façon AVANT ce push.
 - Contrôles faits avant push : node --check sur les scripts de la vitrine et du bloc ; lecture style/police essayée sur 12 adresses (pam, 70s, 70’s, intemporel, BRA, police=BRA, police=omb…) : toutes conformes.
+
+## v24.1 — 07/12/2026 09:46 (Site & App, correctif)
+- f-bloquant constaté sur la page servie après le push v24 (6848f0a) : toute adresse portant `style=` faisait planter le composeur (« Cannot convert undefined or null to object », styleDe ← lireAdresse ← initialiseur INIT). Cause : le champ de classe `INIT = this.lireAdresse()` est initialisé avant `STYLE_URL`, que styleDe lisait. La vitrine v24 transmettant `style` au changement d'étoffe, le plantage touchait aussi ce cas.
+- Correctif : dans styleDe, la table pam/70s/intemporel est écrite en clair au lieu de lire this.STYLE_URL (1 remplacement ancré). STYLE_URL reste utilisé ailleurs, après la construction.
+- f-tech, à transmettre à Claude Design : le prochain export doit déclarer STYLE_URL avant INIT, ou garder ce correctif.
