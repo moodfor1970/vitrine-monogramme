@@ -299,3 +299,10 @@ Après « Modifier », le composeur réapparaît avec nom, e-mail, téléphone, 
 - f-bloquant constaté sur la page servie après le push v24 (6848f0a) : toute adresse portant `style=` faisait planter le composeur (« Cannot convert undefined or null to object », styleDe ← lireAdresse ← initialiseur INIT). Cause : le champ de classe `INIT = this.lireAdresse()` est initialisé avant `STYLE_URL`, que styleDe lisait. La vitrine v24 transmettant `style` au changement d'étoffe, le plantage touchait aussi ce cas.
 - Correctif : dans styleDe, la table pam/70s/intemporel est écrite en clair au lieu de lire this.STYLE_URL (1 remplacement ancré). STYLE_URL reste utilisé ailleurs, après la construction.
 - f-tech, à transmettre à Claude Design : le prochain export doit déclarer STYLE_URL avant INIT, ou garder ce correctif.
+
+## v25 — 08/12/2026 (Site & App, à la demande de Dee)
+- Export Claude Design v18.1 posé tel quel : composeur/index.html, 6549451 o, md5 26af4d31a7a828b8f98a8a4cfcadc825 (remplace v17 + correctif v24.1, 6547517 o, md5 3f51d8a5d8f306acf9a0416e26b22077). Demande : Site-App/outputs/2026-12-07_livrable_demande-claude-design-composeur-v18_v1-2.md ; retour : Site-App/outputs/2026-12-08_retour_claude-design_composeur-v18-1_v1.md.
+- Écart relu contre la v24.1 servie : 51 lignes, toutes demandées (e-mail saisi deux fois, champ piège site_web, délai de 20 s, PDF ≤ 4 000 000 o, adresse sans virgule doublée, étape 4 « nous vous remboursons l’acompte, moins … », composition 9a nommée « 2 bandes » / « deux bandes », points affichés sur les vignettes). Bibliothèque React identique (md5 décompressé 7d4842a9…).
+- STYLE_URL est déclaré avant INIT : la cause du plantage du 07/12 a disparu, le correctif v24.1 n'est plus nécessaire et n'est plus dans le code.
+- Ligne du mail atelier : « Composition : deux bandes, deux lettres » (avant : « classique à trois bandes »). Le code compo=9a ne change pas. Script Google v06 inchangé : aucun script ni document ne lit la ligne « Composition ».
+- f-info : un envoi moins de 20 s après l'ouverture de la page est ignoré mais affiche « bien arrivée » (voulu, section S de la demande).
