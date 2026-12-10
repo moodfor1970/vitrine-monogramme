@@ -313,3 +313,9 @@ Après « Modifier », le composeur réapparaît avec nom, e-mail, téléphone, 
 - V7 = b : prix de la broderie estimée, 2,50 € les 1 000 points (2 € avant). Le prix par couleur de fil ne change pas.
 - V6 = a : composition « deux bandes » (9a) à deux bandes extérieures d'une seule couleur ; la bande centrale n'est plus brodée, le tissu reste visible entre les bandes. Le choix « Barre 2 (bande centrale) » disparaît des fils, du récapitulatif et de l'adresse ; le prix compte deux couleurs au plus (lettres, bandes).
 - Essai hors ligne (Chrome sans tête), DC, Intemporel, majuscules, deux bandes, Dorothée M : v19.1 corrigée 45 800 points, broderie environ 110 € ; v19.2 38 000 points, broderie environ 111 €. Aucune erreur de script.
+
+## v26.3 — 10/12/2026 (Site & App, V10 = a, « prend la main » de Dee à 10:20)
+- Composeur v19.3 : coefficient du 9a (deux bandes) porté de ×1,31 à ×1,84, calé sur le seul fichier DST réel d'un deux bandes à centre transparent (DC, M, 174 × 151,9 mm) : 53 506 points, contre 38 000 estimés par la v19.2 (−29 %). Le 10b et le SB ne changent pas.
+- Effet (DC, Dorothée M, 2,50 € les 1 000 points) : Intemporel majuscules deux bandes, environ 38 000 → environ 53 400 points, broderie environ 111 € → environ 149 € ; Pam deux bandes, environ 35 900 → environ 50 400 points, environ 105 € → environ 142 €.
+- f-verif : un seul fichier réel (3 couleurs, ombre ivoire comprise, quand le composeur en compte 2) ; à recaler au deuxième fichier 9a numérisé.
+- Essai hors ligne (Chrome sans tête) : chargement sans erreur, valeurs ci-dessus lues sur la page.
