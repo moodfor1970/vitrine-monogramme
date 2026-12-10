@@ -306,3 +306,10 @@ Après « Modifier », le composeur réapparaît avec nom, e-mail, téléphone, 
 - STYLE_URL est déclaré avant INIT : la cause du plantage du 07/12 a disparu, le correctif v24.1 n'est plus nécessaire et n'est plus dans le code.
 - Ligne du mail atelier : « Composition : deux bandes, deux lettres » (avant : « classique à trois bandes »). Le code compo=9a ne change pas. Script Google v06 inchangé : aucun script ni document ne lit la ligne « Composition ».
 - f-info : un envoi moins de 20 s après l'ouverture de la page est ignoré mais affiche « bien arrivée » (voulu, section S de la demande).
+
+## v26.2 — 10/12/2026 (Site & App, décisions de Dee du 10/12, 09:11 : V6 = a, V7 = b)
+- Composeur v19.2 : composeur/index.html, 6549808 o, md5 10e81be01d8b31fd742f07e00b44b137 (sha256 d7756f18…). Remplace la v19.1 (v26.1, commit 3af2b5a, jamais poussée : 6549931 o, sha256 fe71b597…).
+- Correctif de la v19.1 : son commentaire de recalage avait inséré deux retours à la ligne bruts dans la chaîne JSON du gabarit (__bundler/template). Le paquet ne se dépliait plus (« Bundle unpack error: Bad control character ») : la v26.1 poussée telle quelle aurait cassé le composeur. Les deux retours sont échappés ; les quatre blocs JSON du paquet se relisent.
+- V7 = b : prix de la broderie estimée, 2,50 € les 1 000 points (2 € avant). Le prix par couleur de fil ne change pas.
+- V6 = a : composition « deux bandes » (9a) à deux bandes extérieures d'une seule couleur ; la bande centrale n'est plus brodée, le tissu reste visible entre les bandes. Le choix « Barre 2 (bande centrale) » disparaît des fils, du récapitulatif et de l'adresse ; le prix compte deux couleurs au plus (lettres, bandes).
+- Essai hors ligne (Chrome sans tête), DC, Intemporel, majuscules, deux bandes, Dorothée M : v19.1 corrigée 45 800 points, broderie environ 110 € ; v19.2 38 000 points, broderie environ 111 €. Aucune erreur de script.
