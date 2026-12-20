@@ -319,3 +319,13 @@ Après « Modifier », le composeur réapparaît avec nom, e-mail, téléphone, 
 - Effet (DC, Dorothée M, 2,50 € les 1 000 points) : Intemporel majuscules deux bandes, environ 38 000 → environ 53 400 points, broderie environ 111 € → environ 149 € ; Pam deux bandes, environ 35 900 → environ 50 400 points, environ 105 € → environ 142 €.
 - f-verif : un seul fichier réel (3 couleurs, ombre ivoire comprise, quand le composeur en compte 2) ; à recaler au deuxième fichier 9a numérisé.
 - Essai hors ligne (Chrome sans tête) : chargement sans erreur, valeurs ci-dessus lues sur la page.
+
+## v26.4 — 19/12/2026 (Site & App, arbitrages de Dee du 19/12 à 19:48 : C1 a, C2 a, C3 a, C4 a, C5 b)
+- Composeur v19.4 : deux chiffres (« 19 », « 70 », « 08 »), seuls, jamais mêlés à des lettres (C1 a). La saisie garde des chiffres si le premier caractère est un chiffre (deux au plus), des lettres sinon (trois au plus) ; l'adresse accepte `initiales=19`.
+- Les trois styles (C2 a) et les trois compositions (C3 a). Pour deux chiffres, la casse ne s'applique pas : une seule rangée « chiffres » dans les compositions et la simulation ; « Casse » retirée du récapitulatif.
+- Points (C4 a) : contours de 0 à 9 ajoutés à `MF_GLYPHES` (même extraction que a-z/A-Z, vérifiée : Pam 52/52, 70’s 52/52, Intemporel 46/52 identiques, 6 à 0,1 unité près), même facteur de taille et même coefficient de composition. Un chiffre Intemporel en une barre prend le coefficient des capitales (×1,53). f-verif : aucun DST de chiffres ; le premier fichier réel recale.
+- Textes (C5 b) : « 01 · Vos initiales ou vos chiffres », « Saisissez vos initiales, ou deux chiffres », « ex. am ou 19 », aide « Deux ou trois lettres sans accent, ou deux chiffres : une année, une date, un numéro. », introduction « Deux ou trois initiales, ou deux chiffres, brodés à l’atelier… Choisissez les lettres ou les chiffres… » ; « Chiffres : 19 » dans la sélection, le récapitulatif PDF et le texte de la pré-commande ; zone de fil « Chiffres » ; « le dessin de vos chiffres » ; « seuls les chiffres… sont brodés ».
+- Vitrine (`index.html`) : texte de la messagerie de secours « Chiffres : 19 », sans casse.
+- Lettres inchangées : 126 estimations de points comparées v19.3 / v19.4 (3 styles × 3 compositions × 2 tailles × 7 initiales), 126 identiques.
+- Ordre de mise en ligne : script Google `recevoir_commandes-initiales_v07.gs` déployé AVANT ce commit (la v06 refuse `initiales=19` : la pré-commande échouerait).
+- Essai hors ligne (Chrome sans tête) : chargement sans erreur ; « 19 », 70’s, M, sans bande : environ 19 900 points, environ 62 € ; Pam deux bandes : environ 64 000 points, environ 176 €.
