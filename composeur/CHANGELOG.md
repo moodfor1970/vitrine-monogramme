@@ -329,3 +329,9 @@ Après « Modifier », le composeur réapparaît avec nom, e-mail, téléphone, 
 - Lettres inchangées : 126 estimations de points comparées v19.3 / v19.4 (3 styles × 3 compositions × 2 tailles × 7 initiales), 126 identiques.
 - Ordre de mise en ligne : script Google `recevoir_commandes-initiales_v07.gs` déployé AVANT ce commit (la v06 refuse `initiales=19` : la pré-commande échouerait).
 - Essai hors ligne (Chrome sans tête) : chargement sans erreur ; « 19 », 70’s, M, sans bande : environ 19 900 points, environ 62 € ; Pam deux bandes : environ 64 000 points, environ 176 €.
+
+## v26.4.1 — 20/12/2026 (Site & App, Dee à 21:40 : « 1. b », saisie mêlée refusée avec message)
+- Composeur v19.4.1 : une saisie qui contient un chiffre n'est acceptée que si elle compte un ou deux chiffres, sans lettre ni espace. Sinon elle est refusée (le champ garde sa valeur) et le message « Deux chiffres au plus, sans lettre ni espace. » s'affiche sous l'aide. « 2A », « A2 », « 123 », « 2 6 », « a1b » : refusés avec le message ; « 07 », « 19 », « FLB », « éa » (→ ea) : acceptés sans message. Le message disparaît à la saisie suivante acceptée.
+- Remplace le filtre silencieux de la v19.4 (« 2A » → « 2 », « A2 » → « a », « 123 » → « 12 »), relevé par le contre-essai du 19/12 (`claude_RAPPORT_CONTRE-ESSAI-COMPOSEUR-CHIFFRES_2026-12-19.md`, option 3b).
+- Rien d'autre ne change : points, prix, textes et vitrine identiques à la v19.4.
+- Essai hors ligne (Chrome sans tête) : 10 saisies et une frappe « 1, 9, 0 » (le 0 est refusé avec le message), aucune erreur de script, capture vérifiée.
