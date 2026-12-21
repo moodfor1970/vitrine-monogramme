@@ -335,3 +335,9 @@ Après « Modifier », le composeur réapparaît avec nom, e-mail, téléphone, 
 - Remplace le filtre silencieux de la v19.4 (« 2A » → « 2 », « A2 » → « a », « 123 » → « 12 »), relevé par le contre-essai du 19/12 (`claude_RAPPORT_CONTRE-ESSAI-COMPOSEUR-CHIFFRES_2026-12-19.md`, option 3b).
 - Rien d'autre ne change : points, prix, textes et vitrine identiques à la v19.4.
 - Essai hors ligne (Chrome sans tête) : 10 saisies et une frappe « 1, 9, 0 » (le 0 est refusé avec le message), aucune erreur de script, capture vérifiée.
+
+## v26.5 — 22/12/2026 (Site & App, Dee à 00:08 : « mets à jour le composeur broderie, avec le Mathilde dessiné au fil » ; déploiement : « 1 » à 00:19)
+- Composeur v19.5 : modèle Mathilde, « Le sac porté croisé », L 35 × H 22 × P 2 cm, monogramme P (119 mm) sous la poche zippée. Dessin au trait à l'échelle des autres sacs ; maquette avec la sangle bleue et les zips verts du prototype.
+- **Réservé** : visible seulement avec `?reserve=mathilde` dans l'adresse du composeur ; pré-commande refusée. Ouverture : retirer `reserve: true` du modèle et ajouter son prix à `PRIX_SAC`.
+- Les 7 autres sacs, les points, les prix et les textes sont inchangés (comparés à la v19.4.1). Vitrine non modifiée par cette version.
+- Construction : `Site-App/docs/construire_composeur-v19-5_v01.py`, depuis la v19.4.1 (md5 d709524cf552650063a30fe8a51ff771).
