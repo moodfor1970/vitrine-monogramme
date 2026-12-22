@@ -336,6 +336,9 @@ Après « Modifier », le composeur réapparaît avec nom, e-mail, téléphone, 
 - Rien d'autre ne change : points, prix, textes et vitrine identiques à la v19.4.
 - Essai hors ligne (Chrome sans tête) : 10 saisies et une frappe « 1, 9, 0 » (le 0 est refusé avec le message), aucune erreur de script, capture vérifiée.
 
+## v26.4.2 — 22/12/2026 (Site & App, Dee à 00:15 : « c »)
+- Vitrine (`index.html`) : titre de la page Initiales « Votre sac, vos initiales » → « Votre sac, votre monogramme ». Le titre couvre les lettres et les chiffres, et reprend le mot du menu du site (« MONOGRAMME »). Rien d'autre ne change ; composeur inchangé (v19.4.1).
+
 ## v26.5 — 22/12/2026 (Site & App, Dee à 00:08 : « mets à jour le composeur broderie, avec le Mathilde dessiné au fil » ; déploiement : « 1 » à 00:19)
 - Composeur v19.5 : modèle Mathilde, « Le sac porté croisé », L 35 × H 22 × P 2 cm, monogramme P (119 mm) sous la poche zippée. Dessin au trait à l'échelle des autres sacs ; maquette avec la sangle bleue et les zips verts du prototype.
 - **Réservé** : visible seulement avec `?reserve=mathilde` dans l'adresse du composeur ; pré-commande refusée. Ouverture : retirer `reserve: true` du modèle et ajouter son prix à `PRIX_SAC`.
