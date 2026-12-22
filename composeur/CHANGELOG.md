@@ -341,3 +341,7 @@ Après « Modifier », le composeur réapparaît avec nom, e-mail, téléphone, 
 - **Réservé** : visible seulement avec `?reserve=mathilde` dans l'adresse du composeur ; pré-commande refusée. Ouverture : retirer `reserve: true` du modèle et ajouter son prix à `PRIX_SAC`.
 - Les 7 autres sacs, les points, les prix et les textes sont inchangés (comparés à la v19.4.1). Vitrine non modifiée par cette version.
 - Construction : `Site-App/docs/construire_composeur-v19-5_v01.py`, depuis la v19.4.1 (md5 d709524cf552650063a30fe8a51ff771).
+
+## v26.5.1 — 22/12/2026 (Site & App, Dee à 09:07 : « il faut retirer les 2 petits traits blancs en bas du d et en haut du c »)
+- Composeur v19.5.1 : dans les 19 dessins numérisés (DST), le premier point après un déplacement de la machine n'est plus relié par un trait. Ces traits étaient un défaut d'affichage : fil coupé, ils ne sont pas brodés. Fichiers DST, points, prix et textes inchangés.
+- Construction : `Site-App/docs/construire_composeur-v19-5-1_v01.py`, depuis la v19.5 (md5 b375cfd3a2f26e7dba297079996ddb9a).
