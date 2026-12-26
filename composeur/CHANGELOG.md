@@ -357,3 +357,11 @@ Après « Modifier », le composeur réapparaît avec nom, e-mail, téléphone, 
 ## v26.6.1 — 26/12/2026 (Site & App, réponse de Dee à 08:19)
 - Composeur v19.6.1 : Alexandra et Carla à 190 € dans une étoffe sans fiche (150 € avant) ; Nathalie en jacquard à crosses à 300 €, comme sa fiche du site (250 € avant). Textes et autres prix inchangés.
 - Construction : `Site-App/docs/construire_composeur-v19-6-1_v01.py`, depuis la v19.6 (md5 76b11071a584ae14c6f2cbe73cd4754f), prix dans `Site-App/outputs/2026-12-26_livrable_prix-composeur_v3.json`.
+
+
+## v26.7 — 26/12/2026 (Site & App, réponse de Dee à 09:40, page « Grille de broderie et sac nu » v4)
+- Composeur v19.7 : la broderie se lit dans une grille fixe, par taille, composition et casse (`GRILLE`), et ne dépend plus des points ni du fil. P : 30/35, 35/40, 45/50 €. M : 45/50, 60/70, 80/90 € (minuscules/majuscules ; sans bande, sur une barre, deux bandes). Deux chiffres au prix des majuscules. TP (trousse) : 20/25, 25/30, 30/35 €, hors composeur.
+- Prix du sac = sac nu, sans broderie : Dorothée 200 (labyrinthe olive 160), Julie 180 en labyrinthe bleu, pétales caramel et géométrique ocre, Alexandra 180, Carla 160, Emma 200, Ursula 150, Nathalie 250 €. Julie, autres étoffes : 190 € gardés, prix à confirmer par Dee.
+- Alexandra : monogramme M (170 mm) au lieu de P.
+- Points du « deux bandes » : coefficient 1,19 au lieu de 1,84, calé sur 4 achats réels en taille P. Textes inchangés. `tarifMillePoints` et `FIL_TTC` n'ont plus d'effet.
+- Construction : `Site-App/docs/construire_composeur-v19-7_v01.py`, depuis la v19.6.1 (md5 1660660d0d92344d74efa625573678e6), prix dans `Site-App/outputs/2026-12-26_livrable_prix-composeur_v4.json`.
