@@ -365,3 +365,11 @@ Après « Modifier », le composeur réapparaît avec nom, e-mail, téléphone, 
 - Alexandra : monogramme M (170 mm) au lieu de P.
 - Points du « deux bandes » : coefficient 1,19 au lieu de 1,84, calé sur 4 achats réels en taille P. Textes inchangés. `tarifMillePoints` et `FIL_TTC` n'ont plus d'effet.
 - Construction : `Site-App/docs/construire_composeur-v19-7_v01.py`, depuis la v19.6.1 (md5 1660660d0d92344d74efa625573678e6), prix dans `Site-App/outputs/2026-12-26_livrable_prix-composeur_v4.json`.
+
+## v26.8 — 26/12/2026 (Site & App, réponse de Dee à 09:57, page « Composeur, derniers points » v1 : « 2 : b, 3 : b, 4 : a » ; Julie à 180 € à 09:58)
+- Composeur v19.8 : Julie nu à 180 € dans toutes les étoffes.
+- Prix de la broderie ferme : « Tarif », « Broderie : 80 € », « Total : 280 € », sans « estimé » ni « environ ». Sous 48 heures, l'atelier envoie le dessin à valider ; le prix ne change pas. Dessin refusé : repris, puis acompte remboursé moins 15 €. Le nombre de points reste donné avec « environ » tant que le dessin n'est pas numérisé.
+- Acompte et solde au centime près (92,50 € au lieu de 93 €), pour égaler la somme des deux produits d'acompte. Le montant du solde s'affiche.
+- Texte de la pré-commande : lignes « Broderie : » et « Total : ». Script de réception en v09, déployé avant cette mise en ligne.
+- Même règle dans les CGV (article 4) et sur les fiches « sac seul ». Les prix des fiches ne changent pas (« 2 : b »).
+- Construction : `Site-App/docs/construire_composeur-v19-8_v01.py`, depuis la v19.7 (md5 fbfd5da823ed0d4aa198b006ebbf2836), prix dans `Site-App/outputs/2026-12-26_livrable_prix-composeur_v5.json`.
