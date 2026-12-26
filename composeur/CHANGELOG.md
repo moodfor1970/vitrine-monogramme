@@ -348,3 +348,8 @@ Après « Modifier », le composeur réapparaît avec nom, e-mail, téléphone, 
 ## v26.5.1 — 22/12/2026 (Site & App, Dee à 09:07 : « il faut retirer les 2 petits traits blancs en bas du d et en haut du c »)
 - Composeur v19.5.1 : dans les 19 dessins numérisés (DST), le premier point après un déplacement de la machine n'est plus relié par un trait. Ces traits étaient un défaut d'affichage : fil coupé, ils ne sont pas brodés. Fichiers DST, points, prix et textes inchangés.
 - Construction : `Site-App/docs/construire_composeur-v19-5-1_v01.py`, depuis la v19.5 (md5 b375cfd3a2f26e7dba297079996ddb9a).
+
+## v26.6 — 26/12/2026 (Site & App, Dee à 07:36 : « les prix entre composeur et site doivent être identiques évidemment ! »)
+- Composeur v19.6 : le prix du sac suit la fiche de moodfor.fr, par modèle et par étoffe (`PRIX_ETOFFE`) ; à défaut de fiche, prix du modèle (`PRIX_SAC`) : Dorothée 250, Julie 190, Alexandra 150, Carla 150, Emma 250, Ursula 150, Nathalie 300 €. Prix donnés par Dee le 26/12 à 08:00. Tout prix changé sur le site se change ici le même jour.
+- Velours à motif labyrinthe, étoffe de série : « d’inspiration années 70 » au lieu de « des années 70 », dans le composeur et dans `vitrine.js`.
+- Construction : `Site-App/docs/construire_composeur-v19-6_v02.py`, depuis la v19.5.1 (md5 bb556de08ae2f0bc742843bc119cbbff), prix dans `Site-App/outputs/2026-12-26_livrable_prix-composeur_v2.json`.

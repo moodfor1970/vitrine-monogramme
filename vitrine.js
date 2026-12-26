@@ -9,7 +9,7 @@ window.VITRINE={
    "accroche": "Dorothée, le maxi cabas.",
    "dims": "L 66 × H 38 × P 28 cm",
    "details": [],
-   "exemple": "Exemple : velours à motif labyrinthe des années 70, bleu.",
+   "exemple": "Exemple : velours à motif labyrinthe, d’inspiration années 70, bleu.",
    "photos": [
     "img/modeles/dorothee_01.jpg"
    ]
@@ -123,28 +123,28 @@ window.VITRINE={
   },
   {
    "id": "labyrinthe-bleu",
-   "nom": "velours à motif labyrinthe des années 70, bleu",
+   "nom": "velours à motif labyrinthe, d’inspiration années 70, bleu",
    "photos": [
     "img/etoffes/labyrinthe-bleu_01.jpg"
    ]
   },
   {
    "id": "labyrinthe-rouge",
-   "nom": "velours à motif labyrinthe des années 70, rouge",
+   "nom": "velours à motif labyrinthe, d’inspiration années 70, rouge",
    "photos": [
     "img/etoffes/labyrinthe-rouge_01.jpg"
    ]
   },
   {
    "id": "labyrinthe-creme",
-   "nom": "velours à motif labyrinthe des années 70, crème",
+   "nom": "velours à motif labyrinthe, d’inspiration années 70, crème",
    "photos": [
     "img/etoffes/labyrinthe-creme_01.jpg"
    ]
   },
   {
    "id": "labyrinthe-olive",
-   "nom": "velours à motif labyrinthe des années 70, olive",
+   "nom": "velours à motif labyrinthe, d’inspiration années 70, olive",
    "photos": [
     "img/etoffes/labyrinthe-olive_01.jpg"
    ]
