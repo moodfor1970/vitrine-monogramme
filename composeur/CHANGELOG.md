@@ -353,3 +353,7 @@ Après « Modifier », le composeur réapparaît avec nom, e-mail, téléphone, 
 - Composeur v19.6 : le prix du sac suit la fiche de moodfor.fr, par modèle et par étoffe (`PRIX_ETOFFE`) ; à défaut de fiche, prix du modèle (`PRIX_SAC`) : Dorothée 250, Julie 190, Alexandra 150, Carla 150, Emma 250, Ursula 150, Nathalie 300 €. Prix donnés par Dee le 26/12 à 08:00. Tout prix changé sur le site se change ici le même jour.
 - Velours à motif labyrinthe, étoffe de série : « d’inspiration années 70 » au lieu de « des années 70 », dans le composeur et dans `vitrine.js`.
 - Construction : `Site-App/docs/construire_composeur-v19-6_v02.py`, depuis la v19.5.1 (md5 bb556de08ae2f0bc742843bc119cbbff), prix dans `Site-App/outputs/2026-12-26_livrable_prix-composeur_v2.json`.
+
+## v26.6.1 — 26/12/2026 (Site & App, réponse de Dee à 08:19)
+- Composeur v19.6.1 : Alexandra et Carla à 190 € dans une étoffe sans fiche (150 € avant) ; Nathalie en jacquard à crosses à 300 €, comme sa fiche du site (250 € avant). Textes et autres prix inchangés.
+- Construction : `Site-App/docs/construire_composeur-v19-6-1_v01.py`, depuis la v19.6 (md5 76b11071a584ae14c6f2cbe73cd4754f), prix dans `Site-App/outputs/2026-12-26_livrable_prix-composeur_v3.json`.
