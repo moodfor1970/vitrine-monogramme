@@ -379,3 +379,9 @@ Après « Modifier », le composeur réapparaît avec nom, e-mail, téléphone, 
 - Conséquence : le tissage à volutes rouge, orange et crème, absent de `vitrine.js`, n'est plus proposé ; le jacquard à crosses, exclu pour l'Emma, ne peut plus être choisi par le composeur.
 - Composeur inchangé (v19.8, md5 ce57559263f67a784bfe1fb6e6edd761) ; prix et points inchangés.
 - Construction : `Site-App/docs/construire_vitrine-v26-9_v01.py`, depuis la vitrine v26.4.2 (md5 9019ee16c4756d3ef19565c113eec8c3).
+
+## v26.10 — 27/12/2026 (Site & App, Dee le 26/12 à 12:06, planches « Composeur moodfor… · couleurs 2027 » : « A et C » ; mise en ligne : « oui » le 27/12 à 16:28)
+- Composeur v19.9 : douze pastilles « Couleurs 2027 » au-dessus de la palette, qui prend le titre « Les 160 fils ». Fils 1892, 1675, 1767, 1643, 1704, 1769, 1670, 1621, 1678, 1910, 1921, 1899, déjà dans la palette. Une pastille s'applique aux lettres ou à la barre, selon la zone choisie.
+- Prix, points, récapitulatif et texte de la pré-commande inchangés.
+- Présentation C (page « Commencez par la couleur ») : bloc de code Squarespace, `Site-App/outputs/2026-12-26_livrable_code-bloc-couleurs-2027_v2.html`, 126 accords ; elle ouvre /initiales par les paramètres existants.
+- Construction : `Site-App/docs/construire_composeur-v19-9_v01.py`, depuis la v19.8 (md5 ce57559263f67a784bfe1fb6e6edd761).
