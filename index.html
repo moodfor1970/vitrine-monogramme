@@ -63,7 +63,7 @@ h2{font:600 30px/1.1 "Cormorant Garamond",serif;margin:0 0 6px}
   <div class="tabs" id="tabs" role="group" aria-label="Modèle"></div>
   <div class="mod" id="mod"></div>
   <div class="sec">
-    <span class="lab">L’étoffe — disponible à l’atelier</span>
+    <span class="lab">Choisissez votre étoffe</span>
     <div class="etoffes" id="etoffes"></div>
     <p class="choix" id="choix"></p>
   </div>
@@ -100,7 +100,7 @@ function mod(){const m=MO[cur], P=m.photos;
 function etoffes(){const g=document.getElementById('etoffes');
   g.innerHTML=V.etoffes.map(e=>{const ok=etOk(cur,e.id);return '<button class="et'+(ok?'':' off')+'" data-e="'+e.id+'" aria-pressed="'+(e.id===et)+'"><img src="'+src(e.photos[0])+'" alt="" loading="lazy"><span>'+e.nom+(ATELIER&&!ok?' <i>(masquée)</i>':'')+'</span></button>';}).join('');
   g.querySelectorAll('.et').forEach(b=>b.onclick=()=>{if(!etOk(cur,b.dataset.e)&&!ATELIER)return; et=b.dataset.e; all();});
-  const c=document.getElementById('choix'); c.innerHTML=et?'<b>'+MO[cur].nom+'</b> en '+ET[et].nom+'.':'Touchez une étoffe pour la choisir.';
+  const c=document.getElementById('choix'); c.innerHTML=et?'Votre <b>'+MO[cur].nom+'</b> en <b>'+ET[et].nom+'</b>. Touchez une autre étoffe pour en changer.':'Touchez une étoffe pour la choisir.';
   ctaMaj();}
 function ctaMaj(){ const body='Bonjour,\n\nJe souhaite un sac '+MO[cur].nom+(et?' en '+ET[et].nom:'')+', brodé de mon monogramme.\n'+etatTxt()+'\nMerci.';
   document.getElementById('cta').href='mailto:contact@moodfor.fr?subject='+encodeURIComponent('Monogramme sur mesure — '+MO[cur].nom)+'&body='+encodeURIComponent(body);}
@@ -136,7 +136,10 @@ function atelier(){ if(!ATELIER) return; const a=document.getElementById('at');
   a.querySelector('#cp').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(json());};
   a.querySelector('#rz').onclick=()=>{cfg=JSON.parse(JSON.stringify(V.config));try{localStorage.removeItem('mf-vitrine-cfg')}catch(e){};cur=cfg.en_avant;all();};
   a.querySelector('#sv').onclick=async()=>{ if(window.showSaveFilePicker){try{const h=await showSaveFilePicker({suggestedName:'vitrine.js',types:[{description:'Script',accept:{'text/javascript':['.js']}}]});const w=await h.createWritable();await w.write(json());await w.close();}catch(e){}} else {navigator.clipboard&&navigator.clipboard.writeText(json()); alert('Ce navigateur ne sait pas enregistrer : configuration copiée.');}};}
-function all(){ if(!cfg.modeles[cur]||!cfg.modeles[cur].visible) cur=(vis()[0]||V.modeles[0]).id; tabs(); mod(); etoffes(); comp(); atelier();
+function all(){ if(!cfg.modeles[cur]||!cfg.modeles[cur].visible) cur=(vis()[0]||V.modeles[0]).id;
+  /* v26.9 (26/12/2026) : toujours une étoffe choisie, pour que le composeur masque son propre choix d'étoffe (doublon signalé par Dee) */
+  if(!et||(!ATELIER&&!etOk(cur,et))) et=(V.etoffes.find(e=>etOk(cur,e.id))||{}).id||null;
+  tabs(); mod(); etoffes(); comp(); atelier();
   try{ if(ATELIER) localStorage.setItem('mf-vitrine-cfg',JSON.stringify(cfg)); }catch(e){}
   mfEnvoi(); }
 let mfDer=0;

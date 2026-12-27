@@ -373,3 +373,9 @@ Après « Modifier », le composeur réapparaît avec nom, e-mail, téléphone, 
 - Texte de la pré-commande : lignes « Broderie : » et « Total : ». Script de réception en v09, déployé avant cette mise en ligne.
 - Même règle dans les CGV (article 4) et sur les fiches « sac seul ». Les prix des fiches ne changent pas (« 2 : b »).
 - Construction : `Site-App/docs/construire_composeur-v19-8_v01.py`, depuis la v19.7 (md5 fbfd5da823ed0d4aa198b006ebbf2836), prix dans `Site-App/outputs/2026-12-26_livrable_prix-composeur_v5.json`.
+
+## v26.9 — 26/12/2026 (Site & App, Dee à 11:51 : « on voit les tissus disponibles et en suite en dessous on les revoit pour le choisir » ; mise en ligne : « oui » à 11:56)
+- Vitrine (`index.html`) : les étoffes ne s'affichent plus qu'une fois, dans la grille du haut, titrée « Choisissez votre étoffe ». Une étoffe est toujours choisie : la première proposée pour le modèle (velours chenille à pétales, noir), sauf adresse `?etoffe=`. Le composeur la reçoit, masque son étape « 03 · Le modèle » et renumérote les fils et les coordonnées en 03 et 04.
+- Conséquence : le tissage à volutes rouge, orange et crème, absent de `vitrine.js`, n'est plus proposé ; le jacquard à crosses, exclu pour l'Emma, ne peut plus être choisi par le composeur.
+- Composeur inchangé (v19.8, md5 ce57559263f67a784bfe1fb6e6edd761) ; prix et points inchangés.
+- Construction : `Site-App/docs/construire_vitrine-v26-9_v01.py`, depuis la vitrine v26.4.2 (md5 9019ee16c4756d3ef19565c113eec8c3).
