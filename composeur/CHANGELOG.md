@@ -385,3 +385,13 @@ Après « Modifier », le composeur réapparaît avec nom, e-mail, téléphone, 
 - Prix, points, récapitulatif et texte de la pré-commande inchangés.
 - Présentation C (page « Commencez par la couleur ») : bloc de code Squarespace, `Site-App/outputs/2026-12-26_livrable_code-bloc-couleurs-2027_v2.html`, 126 accords ; elle ouvre /initiales par les paramètres existants.
 - Construction : `Site-App/docs/construire_composeur-v19-9_v01.py`, depuis la v19.8 (md5 ce57559263f67a784bfe1fb6e6edd761).
+
+## v26.11 — 28/12/2026 (Atelier, Dee à 11:57 : « je veux rajouter au composeur la possibilité de mettre . / & » ; dates et mise en ligne : « 1.oui / 2. oui » à 12:17)
+- Composeur v19.10 : un signe « . », « / » ou « & » entre deux initiales (a&m, a/m, a.m, f.l.b, fl&b) ou entre deux chiffres (1/9), et les dates jour/mois (19/07, 19.07). Un signe en tête, en double ou mêlé lettres et chiffres est refusé avec un message. Sans signe, toujours deux chiffres au plus.
+- « & » à 75 % en minuscules, pleine hauteur en majuscules. Barre oblique dessinée à l'atelier pour 70’s (absente de la police) et Intemporel (filet de 4/2000, imbrodable), servie par deux petites polices limitées à U+002F.
+- Sur une barre : la barre se centre sur le signe (ou sur l'initiale du milieu avec trois lettres). « Centrale agrandie » reste réservé à trois lettres sans signe.
+- Prix : même grille, le signe n'ajoute rien. Récapitulatif, PDF et texte de la pré-commande : « Initiales : a&m », « deux lettres, signe « & » ».
+- Sans signe, rien ne change : 324 estimations de points et 324 mises en page comparées v19.9 / v19.10, identiques.
+- Vitrine (`index.html`) : messagerie de secours, « Chiffres : 1/9 ».
+- Ordre de mise en ligne : script Google `recevoir_commandes-initiales_v10.gs` déployé AVANT ce commit (la v09 refuse « a&m » : la pré-commande échouerait).
+- Construction : `Site-App/docs/construire_composeur-v19-10_v02.py`, depuis la v19.9 (md5 122c36c084f16cd504944461a578c079).
