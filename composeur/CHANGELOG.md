@@ -395,3 +395,10 @@ Après « Modifier », le composeur réapparaît avec nom, e-mail, téléphone, 
 - Vitrine (`index.html`) : messagerie de secours, « Chiffres : 1/9 ».
 - Ordre de mise en ligne : script Google `recevoir_commandes-initiales_v10.gs` déployé AVANT ce commit (la v09 refuse « a&m » : la pré-commande échouerait).
 - Construction : `Site-App/docs/construire_composeur-v19-10_v02.py`, depuis la v19.9 (md5 122c36c084f16cd504944461a578c079).
+
+## v26.12 — 28/12/2026 (Site & App, Dee à 14:56 : « oui », numérotation CMD-2027-NNN)
+- Composeur v19.11 : le numéro de commande lu dans la référence accepte « CMD-2027-010 » en plus de « CMD-007 », à l'écran de confirmation et dans le nom du PDF téléchargé. Avec la v19.10, la cliente aurait lu « CMD-2027 ».
+- Rien d'autre ne change : deux expressions, 20 octets de plus.
+- Ordre de mise en ligne : ce commit AVANT le script Google `recevoir_commandes-initiales_v11.gs`. Compatible avec la v10.
+- Essai hors ligne : pré-commande complète (écran, PDF, deux mails, onglet) avec la v11 et avec la v10.
+- Construction : `Site-App/docs/construire_composeur-v19-11_v01.py`, depuis la v19.10 (md5 9ec97b074f160a1a1fb62423321ae322).
